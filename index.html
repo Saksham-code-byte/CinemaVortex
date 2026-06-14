@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Vortex | Movie Gallery</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231a1a2e'/%3E%3Ccircle cx='50' cy='50' r='45' fill='%23ff006e'/%3E%3Cpolygon points='50,25 65,45 60,70 40,70 35,45' fill='white'/%3E%3C/svg%3E">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-glow"></div>
+    <div class="cursor-dot"></div>
+
+    <!-- Theme Toggle Button -->
+    <div class="theme-orb" id="themeOrb">
+        <i class="fas fa-sun"></i>
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <!-- Admin Mode Indicator -->
+    <div class="admin-badge" id="adminBadge" style="display: none;">
+        <i class="fas fa-shield-alt"></i> ADMIN MODE ACTIVE
+    </div>
+
+    <div class="noise-overlay"></div>
+
+    <div class="app">
+        <!-- Hero Section -->
+        <div class="hero-vortex">
+            <div class="hero-bg-particles"></div>
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="pulse-dot"></span>
+                    <i class="fas fa-clapperboard" style="font-size: 1rem; color: #ff006e;"></i>
+                    CINEMA VORTEX
+                    <i class="fas fa-film" style="font-size: 1rem; color: #3a86ff;"></i>
+                </div>
+                <h1 class="hero-title">
+                    Your Personal<br>
+                    <span class="gradient-word">Movie Universe</span>
+                </h1>
+                <p class="hero-desc">Add, edit, and manage your personal movie collection</p>
+            </div>
+            <div class="hero-wave">
+                <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 64L60 69.3C120 75 240 85 360 80C480 75 600 53 720 48C840 43 960 53 1080 58.7C1200 64 1320 64 1380 64L1440 64L1440 120L1380 120C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120L0 120Z" fill="url(#waveGrad)"/>
+                    <defs>
+                        <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#ff006e"/>
+                            <stop offset="100%" stop-color="#3a86ff"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Filter Panel -->
+        <div class="filter-nebula">
+            <div class="filter-header">
+                <div class="filter-title">
+                    <i class="fas fa-fingerprint"></i>
+                    <span>Filter by Genre</span>
+                </div>
+                <div class="filter-stats" id="filterStats">0 Movies</div>
+            </div>
+            
+            <div class="genre-cloud" id="genreCloud"></div>
+            
+            <div class="filter-actions">
+                <button class="btn-reset" id="resetBtn">
+                    <i class="fas fa-undo-alt"></i>
+                    <span>Reset Filter</span>
+                </button>
+                <button class="btn-admin" id="adminLoginBtn">
+                    <i class="fas fa-lock"></i>
+                    <span>Admin Login</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Movie Grid -->
+        <div class="movie-universe">
+            <div class="grid-header">
+                <div class="grid-title">
+                    <i class="fas fa-crown"></i>
+                    <h2>Your Collection</h2>
+                </div>
+            </div>
+            <div class="movies-grid" id="moviesGrid">
+                <div class="empty-state" id="emptyState">
+                    <i class="fas fa-film" style="font-size: 3rem; opacity: 0.5;"></i>
+                    <p>No movies yet. Login as admin to add your first movie!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Action Panel -->
+        <div class="admin-panel" id="adminPanel" style="display: none;">
+            <div class="admin-panel-header">
+                <i class="fas fa-tools"></i>
+                <span>Admin Controls</span>
+                <button class="btn-logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+            <div class="admin-buttons">
+                <button class="btn-add-cosmic" id="openAddBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Add New Movie</span>
+                </button>
+                <button class="btn-manage-genre" id="openGenreManagerBtn">
+                    <i class="fas fa-cog"></i>
+                    <span>Manage Genres</span>
+                </button>
+            </div>
+        </div>
+
+        <footer class="cosmic-footer">
+            <p><i class="fas fa-infinity"></i> Login as admin to add, edit, or delete movies</p>
+        </footer>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal-cosmic" id="loginModal">
+        <div class="modal-container" style="max-width: 400px;">
+            <div class="modal-content-glass">
+                <div class="modal-header">
+                    <div class="modal-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Admin Login</h3>
+                    <button class="modal-close" id="closeLoginBtn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-field">
+                        <label><i class="fas fa-key"></i> Enter Password</label>
+                        <input type="password" id="adminPassword" placeholder="Enter admin password">
+                        <div id="loginError" style="color: #ff006e; font-size: 0.75rem; margin-top: 5px; display: none;">
+                            Incorrect password!
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-cancel" id="cancelLoginBtn">Cancel</button>
+                    <button class="btn-submit" id="submitLoginBtn">
+                        <i class="fas fa-unlock-alt"></i> Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Add Movie -->
+    <div class="modal-cosmic" id="addModal">
+        <div class="modal-container">
+            <div class="modal-content-glass">
+                <div class="modal-header">
+                    <div class="modal-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h3>Add New Movie</h3>
+                    <button class="modal-close" id="closeModalBtn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-field">
+                        <label><i class="fas fa-heading"></i> Movie Title</label>
+                        <input type="text" id="movieTitle" placeholder="e.g., Inception">
+                    </div>
+                    
+                    <div class="input-field">
+                        <label><i class="fas fa-align-left"></i> Description</label>
+                        <textarea id="movieDesc" rows="4" placeholder="Write a detailed description of the movie..."></textarea>
+                    </div>
+                    
+                    <div class="input-field">
+                        <label><i class="fas fa-image"></i> Image URL</label>
+                        <input type="text" id="movieImage" placeholder="https://... (poster image URL)">
+                        <div class="image-preview" id="imagePreview">
+                            <i class="fas fa-eye"></i> Preview will appear
+                        </div>
+                    </div>
+                    
+                    <div class="input-field">
+                        <label><i class="fas fa-tags"></i> Genre (Select multiple)</label>
+                        <div class="genre-checkboxes" id="genreCheckboxes"></div>
+                        <small style="font-size: 0.7rem; color: #aaa;">✓ Check all that apply (e.g., Comedy + Horror for Bhool Bhulaiyaa)</small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-cancel" id="cancelBtn">Cancel</button>
+                    <button class="btn-submit" id="submitMovieBtn">
+                        <i class="fas fa-sparkles"></i> Add Movie
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Edit Movie -->
+    <div class="modal-cosmic" id="editModal">
+        <div class="modal-container">
+            <div class="modal-content-glass">
+                <div class="modal-header">
+                    <div class="modal-icon">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <h3>Edit Movie</h3>
+                    <button class="modal-close" id="closeEditModalBtn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-field">
+                        <label><i class="fas fa-heading"></i> Movie Title</label>
+                        <input type="text" id="editMovieTitle" readonly disabled>
+                    </div>
+                    
+                    <div class="input-field">
+                        <label><i class="fas fa-align-left"></i> Description</label>
+                        <textarea id="editMovieDesc" rows="4" placeholder="Update description..."></textarea>
+                    </div>
+                    
+                    <div class="input-field">
+                        <label><i class="fas fa-image"></i> Image URL</label>
+                        <input type="text" id="editMovieImage" placeholder="Update image URL">
+                    </div>
+                    
+                    <div class="input-field">
+                        <label><i class="fas fa-tags"></i> Genre (Select multiple)</label>
+                        <div class="genre-checkboxes" id="editGenreCheckboxes"></div>
+                        <small style="font-size: 0.7rem; color: #aaa;">✓ Check all that apply</small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-cancel" id="cancelEditBtn">Cancel</button>
+                    <button class="btn-submit" id="saveEditBtn">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Manage Genres -->
+    <div class="modal-cosmic" id="genreManagerModal">
+        <div class="modal-container" style="max-width: 500px;">
+            <div class="modal-content-glass">
+                <div class="modal-header">
+                    <div class="modal-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Manage Genres</h3>
+                    <button class="modal-close" id="closeGenreManagerBtn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-field">
+                        <label><i class="fas fa-plus-circle"></i> Add New Genre</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="newGenreName" placeholder="e.g., Romance, Western" style="flex: 1;">
+                            <button id="addGenreBtn" class="btn-submit" style="padding: 10px 20px;">Add</button>
+                        </div>
+                    </div>
+                    
+                    <div class="input-field">
+                        <label><i class="fas fa-list"></i> Current Genres</label>
+                        <div id="genreListContainer" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;"></div>
+                    </div>
+                    
+                    <div class="warning-note">
+                        <i class="fas fa-exclamation-triangle"></i> Note: Removing a genre won't delete movies
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-cancel" id="closeGenreManagerFooterBtn">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
